@@ -1,0 +1,59 @@
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract AIOrderBookAnalyst {
+
+    struct OrderBook {
+        string chain;
+        string pair;
+        uint256 bestBid;
+        uint256 bestAsk;
+        uint256 liquidity;
+        string aiAnalysis;
+    }
+
+    OrderBook[] public markets;
+
+    event AnalysisAdded(
+        string chain,
+        string pair,
+        string analysis
+    );
+
+    function addAnalysis(
+        string memory _chain,
+        string memory _pair,
+        uint256 _bid,
+        uint256 _ask,
+        uint256 _liquidity,
+        string memory _analysis
+    ) public {
+        markets.push(OrderBook(
+            _chain,
+            _pair,
+            _bid,
+            _ask,
+            _liquidity,
+            _analysis
+        ));
+
+        emit AnalysisAdded(
+            _chain,
+            _pair,
+            _analysis
+        );
+    }
+
+    function getMarket(uint256 index)
+        public view returns (OrderBook memory)
+    {
+        return markets[index];
+    }
+
+    function totalMarkets()
+        public view returns (uint256)
+    {
+        return markets.length;
+    }
+}
